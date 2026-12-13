@@ -1,10 +1,8 @@
 name: Extract site files
-
 on:
   push:
     paths:
-      - 'row111-site.zip'
-
+      - 'row111-fixed.zip'
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -14,12 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract ZIP to repository root
         run: |
-          unzip -o row111-site.zip
-          git rm row111-site.zip
+          unzip -o row111-fixed.zip
+          git rm row111-fixed.zip
+          if grep -RInE 'Teak|Canal' --include='*.html' .; then echo 'FOUND Teak/Canal in HTML'; else echo 'No Teak/Canal in HTML'; fi
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract site files"
+          git commit -m "Extract corrected site"
           git push
